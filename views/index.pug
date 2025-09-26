@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  h1 Список задач
+  ul
+    each task in tasks
+      li
+        if task.done
+          | ✅ #{task.title}
+        else
+          | ⬜ #{task.title}
+        form(action=`/${task.id}/toggle` method="POST" style="display:inline")
+          button(type="submit") Toggle
+        form(action=`/${task.id}/delete` method="POST" style="display:inline")
+          button(type="submit") Delete
+
+  a(href="/new") Создать задачу
